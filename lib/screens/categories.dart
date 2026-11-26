@@ -6,11 +6,16 @@ import 'package:meals_app/screens/meals.dart';
 import 'package:meals_app/widgets/category_grid_item.dart';
 
 class CategoriesScreen extends StatelessWidget {
-  CategoriesScreen({super.key, required this.onToggleFavorites});
+  CategoriesScreen({
+    super.key,
+    required this.onToggleFavorites,
+    required this.avalibleMeals,
+  });
   void Function(Meal meal) onToggleFavorites;
+  List<Meal> avalibleMeals;
 
   void _selectedCategory(BuildContext context, Category category) {
-    final filtredMeals = dummyMeals
+    final filtredMeals = avalibleMeals
         .where((meal) => meal.categories.contains(category.id))
         .toList();
     Navigator.of(context).push(
