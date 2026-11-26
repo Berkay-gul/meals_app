@@ -1,24 +1,34 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meals_app/models/meal.dart';
+import 'package:meals_app/providers/favorites_provider.dart';
 
-class MealDetailsScreen extends StatelessWidget {
-  MealDetailsScreen({
-    super.key,
-    required this.meal,
-    required this.onToggleFavorites,
-  });
+class MealDetailsScreen extends ConsumerWidget {
+  MealDetailsScreen({super.key, required this.meal});
   final Meal meal;
 
-  void Function(Meal meal) onToggleFavorites;
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       appBar: AppBar(
         title: Text(meal.title),
         actions: [
           IconButton(
             onPressed: () {
-              onToggleFavorites(meal);
+              final isAdded = ref
+                  .read(favoriteMealsProvider.notifier)
+                  .toggleMealFavoritesStatus(meal);
+
+              ScaffoldMessenger.of(context).clearSnackBars();
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    isAdded
+                        ? 'Meal Added to favorites '
+                        : 'Meal no longer in favorites ',
+                  ),
+                ),
+              );
             },
             icon: Icon(Icons.star),
           ),

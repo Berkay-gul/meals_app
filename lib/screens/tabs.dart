@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meals_app/data/dummy_data.dart';
 import 'package:meals_app/models/meal.dart';
+import 'package:meals_app/providers/favorites_provider.dart';
+import 'package:meals_app/providers/meal_provider.dart';
 import 'package:meals_app/screens/categories.dart';
 import 'package:meals_app/screens/filters.dart';
 import 'package:meals_app/screens/meals.dart';
@@ -13,43 +16,19 @@ const kInitialFilters = {
   Filter.vegetarian: false,
 };
 
-class TabsScreen extends StatefulWidget {
+class TabsScreen extends ConsumerStatefulWidget {
   const TabsScreen({super.key});
 
   @override
-  State<TabsScreen> createState() {
+  ConsumerState<TabsScreen> createState() {
     return _TabsScreenState();
   }
 }
 
-class _TabsScreenState extends State<TabsScreen> {
+class _TabsScreenState extends ConsumerState<TabsScreen> {
   Map<Filter, bool> _selectedFilters = kInitialFilters;
-  void _showInfoMessage(String message) {
-    ScaffoldMessenger.of(context).clearSnackBars();
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(message)));
-  }
 
   // Meal class ozellikelrine sahip bos bir meal list objejesi olsuturduk
-  final List<Meal> _favoriteMeals = [];
-  void _toggleMealFavoritesStatus(Meal meal) {
-    // _favoitesMeals listesinde fonksyondan aldigimiz meal type da Meal! var mi diye kontrol
-    //edip true yada false donduren tek satirlik kod.
-    final isExsisting = _favoriteMeals.contains(meal);
-
-    if (isExsisting) {
-      setState(() {
-        _favoriteMeals.remove(meal);
-        _showInfoMessage('Meal is no longer in your favorites ');
-      });
-    } else {
-      setState(() {
-        _favoriteMeals.add(meal);
-        _showInfoMessage('Marked as a favorite Meal');
-      });
-    }
-  }
 
   int _selectedindex = 0;
   void _selectedPage(int index) {
@@ -77,7 +56,8 @@ class _TabsScreenState extends State<TabsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final avalibleMeals = dummyMeals.where((meal) {
+    final meal = ref.watch(mealProvider);
+    final avalibleMeals = meal.where((meal) {
       if (_selectedFilters[Filter.glutenFree]! && !meal.isGlutenFree) {
         return false;
       }
@@ -92,17 +72,12 @@ class _TabsScreenState extends State<TabsScreen> {
       }
       return true;
     }).toList();
-    Widget _activePage = CategoriesScreen(
-      onToggleFavorites: _toggleMealFavoritesStatus,
-      avalibleMeals: avalibleMeals,
-    );
+    Widget _activePage = CategoriesScreen(avalibleMeals: avalibleMeals);
     String _activePageTitle = 'Categories';
 
     if (_selectedindex == 1) {
-      _activePage = MealsScreen(
-        meals: _favoriteMeals,
-        onToggleFavorites: _toggleMealFavoritesStatus,
-      );
+      final favoriteMeal = ref.watch(favoriteMealsProvider);
+      _activePage = MealsScreen(meals: favoriteMeal);
       _activePageTitle = 'Favorites';
     }
 
