@@ -4,25 +4,15 @@ import 'package:meals_app/screens/meal_details.dart';
 import 'package:meals_app/widgets/meal_item.dart';
 
 class MealsScreen extends StatelessWidget {
-  MealsScreen({
-    super.key,
-    required this.meals,
-    this.title,
-    required this.onToggleFavorites,
-  });
-
-  void Function(Meal meal) onToggleFavorites;
+  MealsScreen({super.key, required this.meals, this.title});
 
   final String? title;
   final List<Meal> meals;
 
   void selectMeal(BuildContext context, Meal meal) {
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (ctx) =>
-            MealDetailsScreen(meal: meal, onToggleFavorites: onToggleFavorites),
-      ),
-    );
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (ctx) => MealDetailsScreen(meal: meal)));
   }
 
   @override

@@ -6,12 +6,7 @@ import 'package:meals_app/screens/meals.dart';
 import 'package:meals_app/widgets/category_grid_item.dart';
 
 class CategoriesScreen extends StatelessWidget {
-  CategoriesScreen({
-    super.key,
-    required this.onToggleFavorites,
-    required this.avalibleMeals,
-  });
-  void Function(Meal meal) onToggleFavorites;
+  CategoriesScreen({super.key, required this.avalibleMeals});
   List<Meal> avalibleMeals;
 
   void _selectedCategory(BuildContext context, Category category) {
@@ -20,11 +15,8 @@ class CategoriesScreen extends StatelessWidget {
         .toList();
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (ctx) => MealsScreen(
-          meals: filtredMeals,
-          title: category.title,
-          onToggleFavorites: onToggleFavorites,
-        ),
+        builder: (ctx) =>
+            MealsScreen(meals: filtredMeals, title: category.title),
       ),
     );
   }
