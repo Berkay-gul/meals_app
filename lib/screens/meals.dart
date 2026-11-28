@@ -4,7 +4,7 @@ import 'package:meals_app/screens/meal_details.dart';
 import 'package:meals_app/widgets/meal_item.dart';
 
 class MealsScreen extends StatelessWidget {
-  MealsScreen({super.key, required this.meals, this.title});
+  const MealsScreen({super.key, required this.meals, this.title});
 
   final String? title;
   final List<Meal> meals;

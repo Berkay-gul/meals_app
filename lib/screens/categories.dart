@@ -5,6 +5,7 @@ import 'package:meals_app/models/meal.dart';
 import 'package:meals_app/screens/meals.dart';
 import 'package:meals_app/widgets/category_grid_item.dart';
 
+// ignore: must_be_immutable
 class CategoriesScreen extends StatelessWidget {
   CategoriesScreen({super.key, required this.avalibleMeals});
   List<Meal> avalibleMeals;
