@@ -7,8 +7,8 @@ import 'package:meals_app/widgets/category_grid_item.dart';
 
 // ignore: must_be_immutable
 class CategoriesScreen extends StatefulWidget {
-  CategoriesScreen({super.key, required this.avalibleMeals});
-  List<Meal> avalibleMeals;
+  CategoriesScreen({super.key, required this.availableMeals});
+  List<Meal> availableMeals;
 
   @override
   State<CategoriesScreen> createState() => _CategoriesScreenState();
@@ -36,7 +36,7 @@ class _CategoriesScreenState extends State<CategoriesScreen>
   }
 
   void _selectedCategory(BuildContext context, Category category) {
-    final filtredMeals = widget.avalibleMeals
+    final filtredMeals = widget.availableMeals
         .where((meal) => meal.categories.contains(category.id))
         .toList();
     Navigator.of(context).push(

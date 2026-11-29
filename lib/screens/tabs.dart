@@ -40,7 +40,7 @@ class _TabsScreenState extends ConsumerState<TabsScreen> {
   @override
   Widget build(BuildContext context) {
     final avalibleMeals = ref.watch(filtredMealsProvider);
-    Widget activePage = CategoriesScreen(avalibleMeals: avalibleMeals);
+    Widget activePage = CategoriesScreen(availableMeals: avalibleMeals);
     var activePageTitle = 'Categories';
 
     if (_selectedindex == 1) {
