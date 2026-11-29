@@ -2,12 +2,11 @@
 
 A Flutter app for browsing meal recipes by category, filtering them by dietary preferences, and saving favorites. Built with **Riverpod** for state management and a clean, layered project structure.
 
-<!-- Add screenshots or a GIF demo here. This is the single most effective thing you can do for the README. -->
-<!--
+
 <p align="center">
   <img src="screenshots/demo.gif" width="300" alt="Meals App demo" />
 </p>
--->
+
 
 ## ✨ Features
 
